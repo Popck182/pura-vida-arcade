@@ -1,4 +1,5 @@
-use super::{ganador, Mano, Resultado};
+use super::{ganador, Mano, PiedraPapelTijera, PiedraPapelTijeraClient, Resultado};
+use soroban_sdk::{testutils::Address as _, Env};
 
 #[test]
 fn piedra_gana_a_tijera() {
@@ -27,4 +28,25 @@ fn la_mano_perdedora_es_derrota() {
     assert_eq!(ganador(Mano::Tijera, Mano::Piedra), Resultado::Derrota);
     assert_eq!(ganador(Mano::Piedra, Mano::Papel), Resultado::Derrota);
     assert_eq!(ganador(Mano::Papel, Mano::Tijera), Resultado::Derrota);
+}
+
+#[test]
+fn jugar_devuelve_la_regla() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let id = env.register(PiedraPapelTijera, ());
+    let cliente = PiedraPapelTijeraClient::new(&env, &id);
+    let jugador = Address::generate(&env);
+    let jugada = cliente.jugar(&jugador, &Mano::Piedra);
+    assert_eq!(jugada.jugador, Mano::Piedra);
+    assert_eq!(jugada.resultado, ganador(Mano::Piedra, jugada.contrato));
+}
+
+#[test]
+fn sin_firma_no_se_juega() {
+    let env = Env::default();
+    let id = env.register(PiedraPapelTijera, ());
+    let cliente = PiedraPapelTijeraClient::new(&env, &id);
+    let jugador = Address::generate(&env);
+    assert!(cliente.try_jugar(&jugador, &Mano::Papel).is_err());
 }

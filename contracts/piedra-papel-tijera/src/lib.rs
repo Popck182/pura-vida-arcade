@@ -1,6 +1,6 @@
 #![no_std]
 
-use soroban_sdk::{contract, contracttype, Address};
+use soroban_sdk::{contract, contractimpl, contracttype, Address, Env};
 
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -45,6 +45,31 @@ enum Clave {
 
 #[contract]
 pub struct PiedraPapelTijera;
+
+#[contractimpl]
+impl PiedraPapelTijera {
+    /// El jugador elige. El contrato sortea su mano en esta misma llamada.
+    pub fn jugar(env: Env, jugador: Address, mano: Mano) -> Jugada {
+        jugador.require_auth();
+        let del_contrato = mano_del_contrato(&env);
+        let resultado = ganador(mano, del_contrato);
+        Jugada {
+            jugador: mano,
+            contrato: del_contrato,
+            resultado,
+            cuando: env.ledger().timestamp(),
+        }
+    }
+}
+
+fn mano_del_contrato(env: &Env) -> Mano {
+    let indice: u32 = env.prng().gen_range(0..3);
+    match indice {
+        0 => Mano::Piedra,
+        1 => Mano::Papel,
+        _ => Mano::Tijera,
+    }
+}
 
 fn ganador(jugador: Mano, contrato: Mano) -> Resultado {
     if jugador == contrato {
