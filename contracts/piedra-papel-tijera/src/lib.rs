@@ -45,3 +45,21 @@ enum Clave {
 
 #[contract]
 pub struct PiedraPapelTijera;
+
+fn ganador(jugador: Mano, contrato: Mano) -> Resultado {
+    if jugador == contrato {
+        return Resultado::Empate;
+    }
+    let gana = matches!(
+        (jugador, contrato),
+        (Mano::Piedra, Mano::Tijera) | (Mano::Papel, Mano::Piedra) | (Mano::Tijera, Mano::Papel)
+    );
+    if gana {
+        Resultado::Victoria
+    } else {
+        Resultado::Derrota
+    }
+}
+
+#[cfg(test)]
+mod test;
