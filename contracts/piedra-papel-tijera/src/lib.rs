@@ -48,18 +48,30 @@ pub struct PiedraPapelTijera;
 
 #[contractimpl]
 impl PiedraPapelTijera {
+    pub fn ultima(env: Env, jugador: Address) -> Option<Jugada> {
+        env.storage().temporary().get(&Clave::Ultima(jugador))
+    }
+
     /// El jugador elige. El contrato sortea su mano en esta misma llamada.
     pub fn jugar(env: Env, jugador: Address, mano: Mano) -> Jugada {
         jugador.require_auth();
         let del_contrato = mano_del_contrato(&env);
         let resultado = ganador(mano, del_contrato);
-        Jugada {
+        let jugada = Jugada {
             jugador: mano,
             contrato: del_contrato,
             resultado,
             cuando: env.ledger().timestamp(),
-        }
+        };
+        guardar_ultima(&env, &jugador, &jugada);
+        jugada
     }
+}
+
+fn guardar_ultima(env: &Env, jugador: &Address, jugada: &Jugada) {
+    env.storage()
+        .temporary()
+        .set(&Clave::Ultima(jugador.clone()), jugada);
 }
 
 fn mano_del_contrato(env: &Env) -> Mano {
