@@ -27,6 +27,16 @@ h1 {
   font-size: 0.8rem;
 }
 
+.cuenta,
+.aviso {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+.aviso {
+  color: #8a2b12;
+}
+
 .manos {
   display: flex;
   gap: 0.75rem;
