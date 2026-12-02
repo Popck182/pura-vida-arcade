@@ -21,6 +21,16 @@ Cada partida guarda tres cosas, y cada una dura un tiempo distinto. Un ledger de
 - **Marcador.** Vive en almacenamiento persistente: victorias, derrotas y empates. Eso sí tiene que sobrevivir. Si le quedan menos de 100 000 ledgers (unos 6 días), se alarga a 518 400 (unos 30 días).
 - **Contador de partidas.** Vive en la instancia, junto con el contrato. Cada partida lo alarga con el mismo umbral, para que el contrato no quede archivado.
 
+## Cómo probar el contrato
+
+Desde la raíz del repositorio, con Rust y el target del host:
+
+```sh
+cargo test
+```
+
+Eso corre las reglas, la firma, el marcador, la última jugada y el contador. No usa la red.
+
 ## Contrato en Testnet
 
 La dirección se agrega cuando el contrato esté desplegado.
