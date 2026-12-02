@@ -3,6 +3,7 @@ name: Publicar la pagina
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
