@@ -1,5 +1,5 @@
 use super::{ganador, Mano, PiedraPapelTijera, PiedraPapelTijeraClient, Resultado};
-use soroban_sdk::{testutils::Address as _, Env};
+use soroban_sdk::{testutils::Address as _, Address, Env};
 
 #[test]
 fn piedra_gana_a_tijera() {

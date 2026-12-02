@@ -75,7 +75,7 @@ fn guardar_ultima(env: &Env, jugador: &Address, jugada: &Jugada) {
 }
 
 fn mano_del_contrato(env: &Env) -> Mano {
-    let indice: u32 = env.prng().gen_range(0..3);
+    let indice: u64 = env.prng().gen_range(0..3);
     match indice {
         0 => Mano::Piedra,
         1 => Mano::Papel,
