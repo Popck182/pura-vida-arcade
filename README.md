@@ -10,6 +10,7 @@ Eliges una mano. El contrato elige la suya en la misma llamada y te dice si gana
 2. Conecta LOBSTR en Testnet.
 3. Elige piedra, papel o tijera.
 4. Firma la transacción. El resultado y el marcador aparecen en la página.
+5. Si la cuenta no tiene XLM de Testnet, usa el enlace «Pedir XLM de prueba». LOBSTR tiene que estar en Testnet, no en la red pública.
 
 Piedra gana a tijera, tijera gana a papel y papel gana a piedra. La misma mano empata.
 
