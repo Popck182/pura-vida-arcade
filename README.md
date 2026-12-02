@@ -13,4 +13,14 @@ Eliges una mano. El contrato elige la suya en la misma llamada y te dice si gana
 
 Piedra gana a tijera, tijera gana a papel y papel gana a piedra. La misma mano empata.
 
-La página y la dirección del contrato en Testnet se agregan cuando el juego esté desplegado.
+## TTL
+
+Cada partida guarda tres cosas, y cada una dura un tiempo distinto. Un ledger de Stellar dura unos 5 segundos. Un dato recién escrito solo recibe el mínimo de la red, así que cada partida alarga lo que acaba de guardar.
+
+- **Última jugada.** Vive en almacenamiento temporal. Sirve para refrescar la página y volver a verla. Se alarga a 17 280 ledgers, cerca de un día. Después se borra y no se archiva: una partida suelta no tiene que vivir para siempre.
+- **Marcador.** Vive en almacenamiento persistente: victorias, derrotas y empates. Eso sí tiene que sobrevivir. Si le quedan menos de 100 000 ledgers (unos 6 días), se alarga a 518 400 (unos 30 días).
+- **Contador de partidas.** Vive en la instancia, junto con el contrato. Cada partida lo alarga con el mismo umbral, para que el contrato no quede archivado.
+
+## Contrato en Testnet
+
+La dirección se agrega cuando el contrato esté desplegado.
