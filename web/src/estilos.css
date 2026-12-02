@@ -37,6 +37,25 @@ h1 {
   color: #8a2b12;
 }
 
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.acciones a {
+  color: inherit;
+}
+
+.resultado,
+.marcador {
+  margin-top: 1.5rem;
+}
+
+.resultado h2 {
+  margin-bottom: 0.25rem;
+}
+
 .manos {
   display: flex;
   gap: 0.75rem;
