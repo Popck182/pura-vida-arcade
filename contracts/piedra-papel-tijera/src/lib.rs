@@ -43,6 +43,13 @@ enum Clave {
     Ultima(Address),
 }
 
+/// Un ledger dura unos 5 segundos. 17 280 ledgers son cerca de un día.
+const TTL_ULTIMA: u32 = 17_280;
+/// Si queda menos de esto, se alarga. 100 000 ledgers son cerca de 6 días.
+const UMBRAL_LARGO: u32 = 100_000;
+/// 518 400 ledgers son cerca de 30 días.
+const EXTENSION_LARGA: u32 = 518_400;
+
 #[contract]
 pub struct PiedraPapelTijera;
 
@@ -88,6 +95,9 @@ impl PiedraPapelTijera {
 fn contar_partida(env: &Env) {
     let total: u32 = env.storage().instance().get(&Clave::Partidas).unwrap_or(0);
     env.storage().instance().set(&Clave::Partidas, &(total + 1));
+    env.storage()
+        .instance()
+        .extend_ttl(UMBRAL_LARGO, EXTENSION_LARGA);
 }
 
 fn guardar_historial(env: &Env, jugador: &Address, resultado: Resultado) {
@@ -108,12 +118,19 @@ fn guardar_historial(env: &Env, jugador: &Address, resultado: Resultado) {
     env.storage()
         .persistent()
         .set(&Clave::Historial(jugador.clone()), &historial);
+    env.storage().persistent().extend_ttl(
+        &Clave::Historial(jugador.clone()),
+        UMBRAL_LARGO,
+        EXTENSION_LARGA,
+    );
 }
 
 fn guardar_ultima(env: &Env, jugador: &Address, jugada: &Jugada) {
+    let clave = Clave::Ultima(jugador.clone());
+    env.storage().temporary().set(&clave, jugada);
     env.storage()
         .temporary()
-        .set(&Clave::Ultima(jugador.clone()), jugada);
+        .extend_ttl(&clave, TTL_ULTIMA, TTL_ULTIMA);
 }
 
 fn mano_del_contrato(env: &Env) -> Mano {
