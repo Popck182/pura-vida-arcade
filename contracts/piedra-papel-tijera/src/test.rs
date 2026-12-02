@@ -43,6 +43,22 @@ fn jugar_devuelve_la_regla() {
 }
 
 #[test]
+fn el_historial_suma_las_partidas() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let id = env.register(PiedraPapelTijera, ());
+    let cliente = PiedraPapelTijeraClient::new(&env, &id);
+    let jugador = Address::generate(&env);
+    cliente.jugar(&jugador, &Mano::Piedra);
+    cliente.jugar(&jugador, &Mano::Papel);
+    let historial = cliente.historial(&jugador);
+    assert_eq!(
+        historial.victorias + historial.derrotas + historial.empates,
+        2
+    );
+}
+
+#[test]
 fn sin_firma_no_se_juega() {
     let env = Env::default();
     let id = env.register(PiedraPapelTijera, ());

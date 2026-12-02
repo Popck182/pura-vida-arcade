@@ -48,6 +48,17 @@ pub struct PiedraPapelTijera;
 
 #[contractimpl]
 impl PiedraPapelTijera {
+    pub fn historial(env: Env, jugador: Address) -> Historial {
+        env.storage()
+            .persistent()
+            .get(&Clave::Historial(jugador))
+            .unwrap_or(Historial {
+                victorias: 0,
+                derrotas: 0,
+                empates: 0,
+            })
+    }
+
     pub fn ultima(env: Env, jugador: Address) -> Option<Jugada> {
         env.storage().temporary().get(&Clave::Ultima(jugador))
     }
@@ -64,8 +75,29 @@ impl PiedraPapelTijera {
             cuando: env.ledger().timestamp(),
         };
         guardar_ultima(&env, &jugador, &jugada);
+        guardar_historial(&env, &jugador, resultado);
         jugada
     }
+}
+
+fn guardar_historial(env: &Env, jugador: &Address, resultado: Resultado) {
+    let mut historial = env
+        .storage()
+        .persistent()
+        .get(&Clave::Historial(jugador.clone()))
+        .unwrap_or(Historial {
+            victorias: 0,
+            derrotas: 0,
+            empates: 0,
+        });
+    match resultado {
+        Resultado::Victoria => historial.victorias += 1,
+        Resultado::Derrota => historial.derrotas += 1,
+        Resultado::Empate => historial.empates += 1,
+    }
+    env.storage()
+        .persistent()
+        .set(&Clave::Historial(jugador.clone()), &historial);
 }
 
 fn guardar_ultima(env: &Env, jugador: &Address, jugada: &Jugada) {
