@@ -43,6 +43,13 @@ cargo test
 
 Eso corre las reglas, la firma, el marcador, la última jugada y el contador. No usa la red.
 
+## Funciones del contrato
+
+- `jugar(jugador, mano)` exige la firma del jugador, sortea la mano del contrato y devuelve la jugada.
+- `ultima(jugador)` lee la última jugada, si todavía no venció su TTL.
+- `historial(jugador)` lee victorias, derrotas y empates.
+- `partidas()` lee cuántas partidas van en total.
+
 ## Contrato en Testnet
 
 La dirección se agrega cuando el contrato esté desplegado.
