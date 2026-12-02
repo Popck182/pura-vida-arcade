@@ -43,6 +43,17 @@ fn jugar_devuelve_la_regla() {
 }
 
 #[test]
+fn la_ultima_jugada_queda_guardada() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let id = env.register(PiedraPapelTijera, ());
+    let cliente = PiedraPapelTijeraClient::new(&env, &id);
+    let jugador = Address::generate(&env);
+    let jugada = cliente.jugar(&jugador, &Mano::Tijera);
+    assert_eq!(cliente.ultima(&jugador), Some(jugada));
+}
+
+#[test]
 fn cada_partida_suma_al_contador() {
     let env = Env::default();
     env.mock_all_auths();
