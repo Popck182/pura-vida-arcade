@@ -43,6 +43,19 @@ fn jugar_devuelve_la_regla() {
 }
 
 #[test]
+fn cada_partida_suma_al_contador() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let id = env.register(PiedraPapelTijera, ());
+    let cliente = PiedraPapelTijeraClient::new(&env, &id);
+    let jugador = Address::generate(&env);
+    assert_eq!(cliente.partidas(), 0);
+    cliente.jugar(&jugador, &Mano::Piedra);
+    cliente.jugar(&jugador, &Mano::Tijera);
+    assert_eq!(cliente.partidas(), 2);
+}
+
+#[test]
 fn el_historial_suma_las_partidas() {
     let env = Env::default();
     env.mock_all_auths();

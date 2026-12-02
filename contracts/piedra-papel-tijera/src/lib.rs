@@ -48,6 +48,10 @@ pub struct PiedraPapelTijera;
 
 #[contractimpl]
 impl PiedraPapelTijera {
+    pub fn partidas(env: Env) -> u32 {
+        env.storage().instance().get(&Clave::Partidas).unwrap_or(0)
+    }
+
     pub fn historial(env: Env, jugador: Address) -> Historial {
         env.storage()
             .persistent()
@@ -76,8 +80,14 @@ impl PiedraPapelTijera {
         };
         guardar_ultima(&env, &jugador, &jugada);
         guardar_historial(&env, &jugador, resultado);
+        contar_partida(&env);
         jugada
     }
+}
+
+fn contar_partida(env: &Env) {
+    let total: u32 = env.storage().instance().get(&Clave::Partidas).unwrap_or(0);
+    env.storage().instance().set(&Clave::Partidas, &(total + 1));
 }
 
 fn guardar_historial(env: &Env, jugador: &Address, resultado: Resultado) {
