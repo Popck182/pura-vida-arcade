@@ -52,4 +52,10 @@ Eso corre las reglas, la firma, el marcador, la última jugada y el contador. No
 
 ## Contrato en Testnet
 
-La dirección se agrega cuando el contrato esté desplegado.
+`CATV4D2JRFARJDCMB5RIIM23S6VB2C6JSR5S2JIAS75RUOFNLEZXTDK7`
+
+[Transacción de despliegue](https://stellar.expert/explorer/testnet/tx/8dd2b2f1b0d61a12fd0f9d4c0f000936a56fa7042faab517a3d2d0ad4d0eeed6)
+
+## Página
+
+https://popck182.github.io/pura-vida-arcade/
